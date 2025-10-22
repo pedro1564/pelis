@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineWorld - Tu Portal de Cine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(to right, #1a0000, #000000);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(197, 34, 34, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #c52222, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            background: rgba(197, 34, 34, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23c52222" width="1200" height="600"/><text x="50%" y="50%" text-anchor="middle" fill="white" font-size="80" font-family="Arial">🎬 CINE 🎬</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ffd700;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #c52222, #ff3333);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(197, 34, 34, 0.5);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffd700;
+            border-bottom: 3px solid #c52222;
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .movie-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(197, 34, 34, 0.4);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #c52222, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(197, 34, 34, 0.3);
+            color: #e0e0e0;
+            border: 1px solid #c52222;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #c52222;
+            color: #ffd700;
+        }
+
+        .director-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .director-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #c52222;
+            transition: all 0.3s;
+        }
+
+        .director-card:hover {
+            border-color: #ffd700;
+            transform: scale(1.02);
+        }
+
+        .director-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #c52222);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #c52222;
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #c52222, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #c52222;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #c52222;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        footer {
+            background: linear-gradient(to right, #1a0000, #000000);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 3px solid #ffd700;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: linear-gradient(135deg, #c52222, #1a1a1a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(197, 34, 34, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .movie-grid,
+            .director-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🎬 CineWorld</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('inicio')">Inicio</a></li>
+                <li><a href="#" onclick="showSection('peliculas')">Películas</a></li>
+                <li><a href="#" onclick="showSection('estrenos')">Estrenos</a></li>
+                <li><a href="#" onclick="showSection('clasicos')">Clásicos</a></li>
+                <li><a href="#" onclick="showSection('directores')">Directores</a></li>
+                <li><a href="#" onclick="showSection('noticias')">Noticias</a></li>
+                <li><a href="#" onclick="showSection('galeria')">Galería</a></li>
+                <li><a href="#" onclick="showSection('contacto')">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INICIO -->
+    <section id="inicio" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Bienvenido a CineWorld</h1>
+                <p>Tu portal definitivo para explorar el mundo del cine</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar películas, directores, actores...">
+                    <button class="btn">Buscar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Recomendaciones Destacadas</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <div class="movie-poster">🎭</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">El Padrino</h3>
+                        <p class="movie-meta">1972 | Drama | 175 min</p>
+                        <p>La saga de la familia Corleone bajo el patriarca Vito Corleone, centrándose en la transformación de su hijo menor.</p>
+                        <div class="movie-rating">⭐ 9.2/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🦇</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">El Caballero de la Noche</h3>
+                        <p class="movie-meta">2008 | Acción | 152 min</p>
+                        <p>Batman debe enfrentarse al Joker, un criminal psicópata que busca sumir a Gotham en el caos absoluto.</p>
+                        <div class="movie-rating">⭐ 9.0/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">💍</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">El Señor de los Anillos</h3>
+                        <p class="movie-meta">2001 | Fantasía | 178 min</p>
+                        <p>Un hobbit debe destruir un anillo mágico en las tierras de Mordor para salvar la Tierra Media.</p>
+                        <div class="movie-rating">⭐ 8.9/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🚀</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Interestelar</h3>
+                        <p class="movie-meta">2014 | Ciencia Ficción | 169 min</p>
+                        <p>Un equipo de astronautas viaja a través de un agujero de gusano para garantizar la supervivencia de la humanidad.</p>
+                        <div class="movie-rating">⭐ 8.7/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PELÍCULAS -->
+    <section id="peliculas" class="section">
+        <div class="container">
+            <h2 class="section-title">Catálogo de Películas</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active">Todas</button>
+                <button class="filter-btn">Acción</button>
+                <button class="filter-btn">Comedia</button>
+                <button class="filter-btn">Terror</button>
+                <button class="filter-btn">Romance</button>
+                <button class="filter-btn">Ciencia Ficción</button>
+                <button class="filter-btn">Drama</button>
+                <button class="filter-btn">Animación</button>
+            </div>
+
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <div class="movie-poster">🕷️</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Spider-Man: Sin Camino a Casa</h3>
+                        <p class="movie-meta">2021 | Acción/Aventura | 148 min</p>
+                        <p><strong>Director:</strong> Jon Watts<br><strong>Elenco:</strong> Tom Holland, Zendaya, Benedict Cumberbatch</p>
+                        <p>Peter Parker debe enfrentar las consecuencias de su identidad revelada.</p>
+                        <div class="movie-rating">⭐ 8.2/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">👻</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">El Resplandor</h3>
+                        <p class="movie-meta">1980 | Terror | 146 min</p>
+                        <p><strong>Director:</strong> Stanley Kubrick<br><strong>Elenco:</strong> Jack Nicholson, Shelley Duvall</p>
+                        <p>Un escritor acepta un trabajo como cuidador de invierno en un hotel aislado.</p>
+                        <div class="movie-rating">⭐ 8.4/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🤖</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Blade Runner 2049</h3>
+                        <p class="movie-meta">2017 | Ciencia Ficción | 164 min</p>
+                        <p><strong>Director:</strong> Denis Villeneuve<br><strong>Elenco:</strong> Ryan Gosling, Harrison Ford</p>
+                        <p>Un blade runner descubre un secreto que podría sumir la sociedad en el caos.</p>
+                        <div class="movie-rating">⭐ 8.0/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🎪</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">El Gran Showman</h3>
+                        <p class="movie-meta">2017 | Musical/Drama | 105 min</p>
+                        <p><strong>Director:</strong> Michael Gracey<br><strong>Elenco:</strong> Hugh Jackman, Zac Efron</p>
+                        <p>La historia de P.T. Barnum y la creación del circo más famoso del mundo.</p>
+                        <div class="movie-rating">⭐ 7.6/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🌊</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Titanic</h3>
+                        <p class="movie-meta">1997 | Romance/Drama | 194 min</p>
+                        <p><strong>Director:</strong> James Cameron<br><strong>Elenco:</strong> Leonardo DiCaprio, Kate Winslet</p>
+                        <p>Una historia de amor épica en el fatídico viaje del Titanic.</p>
+                        <div class="movie-rating">⭐ 7.9/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🦖</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Jurassic Park</h3>
+                        <p class="movie-meta">1993 | Aventura/Ciencia Ficción | 127 min</p>
+                        <p><strong>Director:</strong> Steven Spielberg<br><strong>Elenco:</strong> Sam Neill, Laura Dern</p>
+                        <p>Un parque temático con dinosaurios clonados se convierte en una pesadilla.</p>
+                        <div class="movie-rating">⭐ 8.2/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTRENOS -->
+    <section id="estrenos" class="section">
+        <div class="container">
+            <h2 class="section-title">Últimos Estrenos</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <div class="movie-poster">🦸</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Deadpool & Wolverine</h3>
+                        <p class="movie-meta">2024 | Acción/Comedia | 128 min</p>
+                        <p><strong>Estreno:</strong> Julio 2024</p>
+                        <p>Wade Wilson y Logan se unen en una aventura épica llena de acción y humor.</p>
+                        <div class="movie-rating">⭐ 8.5/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🏜️</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Dune: Parte Dos</h3>
+                        <p class="movie-meta">2024 | Ciencia Ficción | 166 min</p>
+                        <p><strong>Estreno:</strong> Marzo 2024</p>
+                        <p>Paul Atreides continúa su viaje épico en el planeta desértico de Arrakis.</p>
+                        <div class="movie-rating">⭐ 8.8/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">👑</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Napoleón</h3>
+                        <p class="movie-meta">2023 | Drama Histórico | 158 min</p>
+                        <p><strong>Estreno:</strong> Noviembre 2023</p>
+                        <p>La épica historia del ascenso y caída de Napoleón Bonaparte.</p>
+                        <div class="movie-rating">⭐ 7.4/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🎨</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Barbie</h3>
+                        <p class="movie-meta">2023 | Comedia/Fantasía | 114 min</p>
+                        <p><strong>Estreno:</strong> Julio 2023</p>
+                        <p>Barbie emprende un viaje de autodescubrimiento en el mundo real.</p>
+                        <div class="movie-rating">⭐ 7.0/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLÁSICOS -->
+    <section id="clasicos" class="section">
+        <div class="container">
+            <h2 class="section-title">Clásicos del Cine</h2>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <div class="movie-poster">🎬</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Ciudadano Kane</h3>
+                        <p class="movie-meta">1941 | Drama | 119 min</p>
+                        <p><strong>Director:</strong> Orson Welles</p>
+                        <p><strong>Premios:</strong> Oscar al Mejor Guion Original</p>
+                        <p>Considerada una de las mejores películas de todos los tiempos. Revolucionó la narrativa cinematográfica con sus innovadoras técnicas.</p>
+                        <div class="movie-rating">⭐ 8.3/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🎻</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">La Lista de Schindler</h3>
+                        <p class="movie-meta">1993 | Drama/Historia | 195 min</p>
+                        <p><strong>Director:</strong> Steven Spielberg</p>
+                        <p><strong>Premios:</strong> 7 Oscars incluyendo Mejor Película</p>
+                        <p>La historia verdadera de Oskar Schindler, quien salvó a más de mil judíos durante el Holocausto.</p>
+                        <div class="movie-rating">⭐ 9.0/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">🌆</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">Casablanca</h3>
+                        <p class="movie-meta">1942 | Romance/Drama | 102 min</p>
+                        <p><strong>Director:</strong> Michael Curtiz</p>
+                        <p><strong>Premios:</strong> 3 Oscars incluyendo Mejor Película</p>
+                        <p>Un clásico romántico ambientado en la Segunda Guerra Mundial con diálogos inolvidables.</p>
+                        <div class="movie-rating">⭐ 8.5/10</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">⏰</div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">12 Hombres en Pugna</h3>
+                        <p class="movie-meta">1957 | Drama/Legal | 96 min</p>
+                        <p><strong>Director:</strong> Sidney Lumet</p>
+                        <p>Un drama judicial intenso que transcurre casi enteramente en una sala de deliberación.</p>
+                        <div class="movie-rating">⭐ 9.0/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECTORES Y ACTORES -->
+    <section id="directores" class="section">
+        <div class="container">
+            <h2 class="section-title">Directores Legendarios</h2>
+            <div class="director-grid">
+                <div class="director-card">
+                    <div class="director-photo">🎥</div>
+                    <h3 style="color: #ffd700; text-align: center; margin-bottom: 1rem;">Steven Spielberg</h3>
+                    <p><strong>Nacimiento:</strong> 1946, Cincinnati, Ohio</p>
+                    <p><strong>Premios:</strong> 3 Oscars, Globos de Oro, AFI Life Achievement</p>
+                    <p><strong>Películas destacadas:</strong> Jurassic Park, E.T., La Lista de Schindler, Jaws, Indiana Jones, Salvar al Soldado Ryan</p>
+                    <p>Uno de los directores más influyentes de la historia, maestro del blockbuster y el drama histórico.</p>
+                </div>
+                <div class="director-card">
+                    <div class="director-photo">🎬</div>
+                    <h3 style="color: #ffd700; text-align: center; margin-bottom: 1rem;">Christopher Nolan</h3>
+                    <p><strong>Nacimiento:</strong> 1970, Londres, Inglaterra</p>
+                    <p><strong>Premios:</strong> 2 Oscars, BAFTA, DGA</p>
+                    <p><strong>Películas destacadas:</strong> Inception, The Dark Knight, Interestelar, Dunkirk, Oppenheimer, Memento</p>
+                    <p>Reconocido por sus narrativas complejas y visuales innovadoras en ciencia ficción y thriller.</p>
+                </div>
+                <div class="director-card">
+                    <div class="director-photo">🌟</div>
+                    <h3 style="color: #ffd700; text-align: center; margin-bottom: 1rem;">Martin Scorsese</h3>
+                    <p><strong>Nacimiento:</strong> 1942, Nueva York</p>
+                    <p><strong>Premios:</strong> 1 Oscar, múltiples Globos de Oro</p>
+                    <p><strong>Películas destacadas:</strong> Goodfellas, Taxi Driver, El Lobo de Wall Street, El Irlandés, Casino</p>
+                    <p>Maestro del cine de gángsters y dramas psicológicos intensos.</p>
+                </div>
+                <div class="director-card">
+                    <div class="director-photo">🎭</div>
+                    <h3 style="color: #ffd700; text-align: center; margin-bottom: 1rem;">Quentin Tarantino</h3>
+                    <p><strong>Nacimiento:</strong> 1963, Tennessee</p
